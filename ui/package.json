@@ -1,0 +1,23 @@
+{
+  "name": "netenv-panel",
+  "version": "0.3.0-alpha.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild main.tsx --bundle --minify --charset=utf8 --target=es2021 --legal-comments=linked --outfile=../cmd/netenv/web/app.js && node licenses.mjs",
+    "test:e2e": "node test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.552.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.2",
+    "playwright-core": "1.57.0",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  }
+}
