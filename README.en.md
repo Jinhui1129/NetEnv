@@ -2,7 +2,15 @@
 
 [中文](README.md) · **English** · [Downloads](https://github.com/Jinhui1129/NetEnv/releases) · [Contributing](CONTRIBUTING.md)
 
-Run Chromium sessions side by side with independent profiles and a separate Clash node or WireGuard tunnel per browser. The local dashboard leaves your host's proxy and default route unchanged. Supply your own connection details. The interface currently uses Simplified Chinese.
+**Run multiple Chromium browsers on one computer, each with its own network connection and profile.**
+
+For example, send `work-a` through a Clash node and `work-b` through a WireGuard tunnel. Each environment keeps its own cookies, sign-ins and bookmarks. NetEnv leaves the host's system proxy and default route unchanged.
+
+- **Choose a route.** Import a Clash subscription, YAML file or WireGuard configuration. Enable TUN separately for each Clash environment.
+- **Manage sessions.** Start or stop several environments, switch nodes or copy settings into a fresh profile from a local dashboard.
+- **Check an exit.** Compare a session's public IP and region with the host on demand. The check service sees the source IP.
+
+**[Download v0.3.0-alpha.2](https://github.com/Jinhui1129/NetEnv/releases/tag/v0.3.0-alpha.2)** for Windows 11 or Linux (x86-64). Bring your own connection details and a local Docker installation. The dashboard currently uses Simplified Chinese.
 
 ![Two stopped environments with example nodes](docs/environments.png)
 

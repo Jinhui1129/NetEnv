@@ -4,19 +4,27 @@
 
 [![Build and test](https://github.com/Jinhui1129/NetEnv/actions/workflows/ci.yml/badge.svg)](https://github.com/Jinhui1129/NetEnv/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-177460)](LICENSE)
 
-在同一台电脑上管理多个独立的浏览器网络环境。每个环境可以选择一个 Clash 节点或一条 WireGuard 隧道，独享网络命名空间和 Chromium 资料。NetEnv 不接管宿主机的系统代理或默认路由。
+**在一台电脑上同时打开多个 Chromium 浏览器，给每个浏览器选择独立的网络线路。**
 
-**0.3.0-alpha.2 · 开发预览**。已在 Windows + Docker Desktop 实测本机和两个 Clash 环境的公网出口、单侧断线、浏览器资料隔离与重启恢复。测试覆盖指定 DNS 和 IPv6 直连路径，未覆盖所有网络和 WebRTC 场景。适合个人试用，避免用于敏感业务。
+例如，让 `work-a` 使用 Clash 订阅中的一个节点，让 `work-b` 连接 WireGuard。两个环境分别保存 Cookie、登录状态和书签。本机的其他应用继续使用原来的网络，NetEnv 不修改系统代理或默认路由。
 
-[产品需求](docs/PRD.md) · [技术设计](docs/TECHNICAL_DESIGN.md) · [测试方法与开发进度](docs/DEVELOPMENT.md)
+- **选线路**　粘贴 Clash 订阅链接、导入 YAML 或 WireGuard 配置。Clash 环境可单独开启 TUN。
+- **管环境**　在本地网页里批量启停、切换节点、复制设置。复制的环境使用空白浏览器资料。
+- **查出口**　按需查看出口 IP 和地区，与本机对照。检测服务会看到请求来源。
+
+**[下载 v0.3.0-alpha.2 预览版](https://github.com/Jinhui1129/NetEnv/releases/tag/v0.3.0-alpha.2)**　支持 Windows 11 和 Linux（x86-64），需要本机 Docker 和自备线路。
 
 ![使用两个示例节点的环境列表](docs/environments.png)
 
 ## 用网页管理环境
 
-在 [Releases](https://github.com/Jinhui1129/NetEnv/releases) 中下载名称以 `windows-amd64.zip` 结尾的文件。第一次使用需要 Docker Desktop、支持 Linux 容器的电脑和自己的线路。共享电脑请先在详情中开启桌面认证。
+**Windows 11**　安装 Docker Desktop 并切换到 Linux 容器。在 [Releases](https://github.com/Jinhui1129/NetEnv/releases) 下载以 `windows-amd64.zip` 结尾的运行包，完整解压后双击 **[NetEnv.cmd](NetEnv.cmd)**。保留启动窗口，默认浏览器会打开本机面板。
 
-Windows 用户解压运行包后双击 **[NetEnv.cmd](NetEnv.cmd)**。请保留启动窗口，默认浏览器会打开本机面板。前端已包含在可执行文件里，不需要安装 Node.js。首次使用前请安装 Docker Desktop 并切到 Linux 容器。首次启动会自动构建网络保护镜像并下载缺少的组件。
+**Linux**　安装本地 Docker Engine 28 或更高版本及 Docker CLI。下载 `netenv-linux-amd64`，对照 `SHA256SUMS` 校验后，执行 `chmod +x netenv-linux-amd64` 和 `./netenv-linux-amd64 web`。
+
+首次启动会自动构建网络保护镜像并下载缺少的组件，无需安装 Node.js。**桌面登录认证默认关闭**，共享电脑请在启动环境前进入详情开启认证。
+
+> 当前为开发预览版。已在 Windows 和 Docker Desktop 上验证双线路出口、单侧断线和浏览器资料恢复。DNS、IPv6 和 WebRTC 测试仅覆盖部分场景，避免用于敏感业务。[查看测试范围](docs/DEVELOPMENT.md) · [产品需求](docs/PRD.md) · [技术设计](docs/TECHNICAL_DESIGN.md)
 
 ![NetEnv 管理面板首页](docs/panel.png)
 
